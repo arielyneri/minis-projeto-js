@@ -7,9 +7,25 @@ function imc(){
     const resultado = document.getElementById('resultado');
 
     if(nome !== '' && altura !== '' && peso !== ''){
-        const valorIMC = (peso / (altura * altura));
+        const valorIMC = (peso / (altura * altura)).toFixed(1);
 
-        resultado.textContent = valorIMC;
+        let classificacao = '';
+
+        if(valorIMC < 18.5){
+            classificacao = 'abaixo do peso.';
+        }else if(valorIMC < 25){
+            classificacao = 'com peso ideal. Parabéns!';
+        }else if(valorIMC < 30){
+            classificacao = 'levemente acima do peso.';
+        }else if(valorIMC < 35){
+            classificacao = 'com obesidade grau I';
+        }else if(valorIMC < 40){
+            classificacao = 'com obesidade grau I';
+        }else{
+            classificacao = 'com obesidade mórbida. Cuidado!';
+        }
+
+        resultado.textContent = `Seu IMC é ${valorIMC} e você está ${classificacao}`;
     } else{
         resultado.textContent = 'Preencha todos os campos!';
     }
